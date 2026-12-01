@@ -24,6 +24,14 @@
 /*
  * Driver for the Cooler Master MM720 (USB 2516:0141).
  *
+ * USE AT YOUR OWN RISK. This driver is based on reverse engineering of the
+ * device, without documentation or support from Cooler Master, and has only
+ * been tested on a single MM720. It writes to the mouse's configuration
+ * memory (flash). As stated in the license above, the software is provided
+ * "as is", without warranty of any kind, and the authors are not liable for
+ * any damage resulting from its use, including damage to the device or loss
+ * of its configuration.
+ *
  * The configuration interface is USB interface 1 (HID usage page 0xFF00).
  * Every command is a 64-byte output report without report ID; the device
  * answers each command with a 64-byte input report that starts with the
