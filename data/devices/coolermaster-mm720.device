@@ -2,4 +2,4 @@
 Name=Cooler Master MM720
 DeviceMatch=usb:2516:0141
 DeviceType=mouse
-Driver=coolermaster
+Driver=coolermaster_mm720

@@ -205,7 +205,7 @@ cm_xfer(struct ratbag_device *device, const uint8_t *cmd, size_t len,
 		}
 	}
 
-	log_error(device->ratbag, "coolermaster: no reply to command %02x %02x\n",
+	log_error(device->ratbag, "coolermaster_mm720: no reply to command %02x %02x\n",
 		  cmd[0], cmd[1]);
 	return -EIO;
 }
@@ -232,9 +232,9 @@ cm_save(struct ratbag_device *device)
 {
 	const uint8_t cmd[] = { CM_OP_SAVE, 0x55 };
 
-#ifdef COOLERMASTER_NO_SAVE
+#ifdef COOLERMASTER_MM720_NO_SAVE
 	/* development aid: keep changes in RAM, a power cycle reverts them */
-	log_info(device->ratbag, "coolermaster: not saving to flash (COOLERMASTER_NO_SAVE)\n");
+	log_info(device->ratbag, "coolermaster_mm720: not saving to flash (COOLERMASTER_MM720_NO_SAVE)\n");
 	return 0;
 #endif
 	return cm_xfer(device, cmd, sizeof(cmd), NULL);
@@ -312,7 +312,7 @@ cm_read_slots(struct ratbag_device *device)
 		slot->keycode = cm_parse_key_name(label);
 
 		log_debug(device->ratbag,
-			  "coolermaster: slot %u bound to button %u, '%s'\n",
+			  "coolermaster_mm720: slot %u bound to button %u, '%s'\n",
 			  i, slot->tag & 0x0f, label);
 	}
 
@@ -552,7 +552,7 @@ cm_button_target(struct ratbag_button *button, int *slot_out)
 	}
 
 	log_error(device->ratbag,
-		  "coolermaster: button %u can only perform its factory function "
+		  "coolermaster_mm720: button %u can only perform its factory function "
 		  "or a key already stored on the mouse\n", button->index);
 	return -EINVAL;
 }
@@ -641,7 +641,7 @@ cm_write_report_rate(struct ratbag_profile *profile)
 
 	if (!cmd[4]) {
 		log_error(profile->device->ratbag,
-			  "coolermaster: unsupported report rate %u\n", profile->hz);
+			  "coolermaster_mm720: unsupported report rate %u\n", profile->hz);
 		return -EINVAL;
 	}
 
@@ -804,9 +804,9 @@ cm_remove(struct ratbag_device *device)
 	free(ratbag_get_drv_data(device));
 }
 
-struct ratbag_driver coolermaster_driver = {
+struct ratbag_driver coolermaster_mm720_driver = {
 	.name = "Cooler Master MM720",
-	.id = "coolermaster",
+	.id = "coolermaster_mm720",
 	.probe = cm_probe,
 	.remove = cm_remove,
 	.commit = cm_commit,

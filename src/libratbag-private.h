@@ -589,7 +589,7 @@ extern struct ratbag_driver hidpp10_driver;
 extern struct ratbag_driver logitech_g300_driver;
 extern struct ratbag_driver logitech_g600_driver;
 extern struct ratbag_driver marsgaming_driver;
-extern struct ratbag_driver coolermaster_driver;
+extern struct ratbag_driver coolermaster_mm720_driver;
 extern struct ratbag_driver roccat_driver;
 extern struct ratbag_driver roccat_kone_pure_driver;
 extern struct ratbag_driver roccat_emp_driver;
